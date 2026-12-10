@@ -83,6 +83,15 @@ uv run ruff check .
 
 CI installs the locked dependencies with uv, runs the migration, schema-drift check, Ruff, and the same PostgreSQL-backed tests with a coverage summary on Python 3.12 and 3.13.
 
+To check the synthetic upload, correction, approval, and CSV download in Chromium,
+use the same disposable, migrated PostgreSQL database as the tests above.
+
+```bash
+uv sync --locked --extra dev --extra browser
+uv run --locked --extra dev --extra browser playwright install chromium
+BIDTRACE_BROWSER_TEST=1 uv run --locked --extra dev --extra browser pytest tests/test_browser_review.py
+```
+
 ## Change-area map
 
 | Change area | Owning code | Focused evidence |
