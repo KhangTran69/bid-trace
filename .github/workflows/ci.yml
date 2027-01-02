@@ -157,3 +157,12 @@ jobs:
             exit 1
           fi
           assert_cleanup
+
+  docker-image:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the demo image
+        run: docker build --tag bidtrace-ci .
+      - name: Smoke-test the demo image
+        run: docker run --rm --entrypoint python bidtrace-ci -c "import app.main"
